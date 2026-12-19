@@ -5,11 +5,17 @@
 #include "pilvi/pilvimodel.h"
 #include "pilvi/avattupilvi.h"
 #include "lisaosasortproxymodel.h"
+#ifndef Q_OS_MACOS
 #include "qwebengineprofile.h"
+#endif
 #include "yksityinenlisaosadialogi.h"
 #include "kieli/kielet.h"
 
+#ifdef Q_OS_MACOS
+#include "nativewebview.h"
+#else
 #include <QWebEngineView>
+#endif
 #include <QListView>
 #include <QLabel>
 
@@ -21,12 +27,13 @@
 #include <QMessageBox>
 #include <QDesktopServices>
 #include <QApplication>
+#ifndef Q_OS_MACOS
 #include <QWebEngineDownloadRequest>
+#endif
 #include <QSlider>
 #include <QSettings>
 #include <QSplitter>
 #include <QWidget>
-#include <QWebEngineSettings>
 
 LisaosaSivu::LisaosaSivu(QWidget* parent) :
     KitupiikkiSivu(parent),
@@ -35,16 +42,20 @@ LisaosaSivu::LisaosaSivu(QWidget* parent) :
     initUi();
 
     connect( listView_->selectionModel(), &QItemSelectionModel::currentChanged, this, &LisaosaSivu::valittu);
+#ifndef Q_OS_MACOS
     connect( webView_, &QWebEngineView::iconChanged, this, &LisaosaSivu::kuvakeVaihtui);
+#endif
     connect( listModel_, &LisaosaListModel::modelReset, this, &LisaosaSivu::listReseted);
 
     webView_->load(QUrl("qrc:/loading.html"));            
 
+#ifndef Q_OS_MACOS
     connect( webView_->page(), &QWebEnginePage::newWindowRequested, this, &LisaosaSivu::openLinkInNewWindow);
     connect( webView_->page()->profile(), &QWebEngineProfile::downloadRequested, this, &LisaosaSivu::downloadRequested);
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
     connect( webView_->page(), &QWebEnginePage::permissionRequested, this, &LisaosaSivu::permissionRequest);
+#endif
 #endif
 
 }
@@ -71,7 +82,14 @@ void LisaosaSivu::initUi()
 {
     splitter_ = new QSplitter(Qt::Horizontal, this);
 
+#ifdef Q_OS_MACOS
+    webView_ = new NativeWebView(this);
+    webView_->downloadFinished = [](const QString& name) {
+        emit kp()->onni(tr("%1 ladattu").arg(name), Kirjanpito::Onni::Ladattu);
+    };
+#else
     webView_ = new QWebEngineView(this);
+#endif
     listView_ = new QListView(this);
     logoLabel_ = new QLabel(this);
     nameLabel_ = new QLabel(this);
@@ -281,6 +299,7 @@ void LisaosaSivu::listReseted()
     }
 }
 
+#ifndef Q_OS_MACOS
 void LisaosaSivu::openLinkInNewWindow(QWebEngineNewWindowRequest &request)
 {
     if( request.destination() == QWebEngineNewWindowRequest::InNewWindow || request.destination() == QWebEngineNewWindowRequest::InNewTab)
@@ -301,6 +320,8 @@ void LisaosaSivu::downloadFinished()
     }
 }
 
+#endif
+
 void LisaosaSivu::zoomChanged(int value)
 {
     webView_->setZoomFactor(value / 100.0);
@@ -308,7 +329,7 @@ void LisaosaSivu::zoomChanged(int value)
     kp()->settings()->setValue("lisaosat/zoom", value);
 }
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+#if !defined(Q_OS_MACOS) && QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
 
 void LisaosaSivu::permissionRequest(QWebEnginePermission permission)
 {

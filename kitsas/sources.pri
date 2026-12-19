@@ -1030,3 +1030,8 @@ FORMS += \
 DISTFILES += \
     $$PWD/tilinpaatoseditori/tilinpaatos.css \
     $$PWD/tilinpaatoseditori/tulostus.css
+
+macx {
+    SOURCES -= $$PWD/toimisto/hubwebpage.cpp
+    HEADERS -= $$PWD/toimisto/hubwebpage.h
+}

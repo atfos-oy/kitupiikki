@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>automatic.html</file>
+        <file>test.html</file>
+    </qresource>
+</RCC>

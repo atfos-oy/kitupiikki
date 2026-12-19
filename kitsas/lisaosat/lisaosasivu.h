@@ -4,13 +4,19 @@
 
 #include <kitupiikkisivu.h>
 #include <QObject>
+#ifndef Q_OS_MACOS
 #include <QWebEngineNewWindowRequest>
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
 #include <QWebEnginePermission>
 #endif
+#endif
 
+#ifdef Q_OS_MACOS
+class NativeWebView;
+#else
 class QWebEngineView;
+#endif
 class QListView;
 class QLabel;
 class QPushButton;
@@ -48,18 +54,24 @@ protected:
 
     void listReseted();
 
+#ifndef Q_OS_MACOS
     void openLinkInNewWindow(QWebEngineNewWindowRequest &request);
     void downloadRequested(QWebEngineDownloadRequest *download);
     void downloadFinished();
-    void zoomChanged(int value);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
     void permissionRequest(QWebEnginePermission permission);
 #endif
+#endif
+    void zoomChanged(int value);
 
 protected:
     LisaosaListModel* listModel_;
     QSplitter* splitter_;
+#ifdef Q_OS_MACOS
+    NativeWebView* webView_;
+#else
     QWebEngineView* webView_;
+#endif
     QListView* listView_;
     QLabel* logoLabel_;
     QLabel* nameLabel_;

@@ -3,7 +3,11 @@
 
 #include <kitupiikkisivu.h>
 
+#ifdef Q_OS_MACOS
+class NativeWebView;
+#else
 class QWebEngineView;
+#endif
 
 class HubToimistoSivu : public KitupiikkiSivu
 {
@@ -27,7 +31,11 @@ signals:
     void toimistoLinkki(const QString& id);
 
 protected:
+#ifdef Q_OS_MACOS
+    NativeWebView* view_ = nullptr;
+#else
     QWebEngineView* view_ = nullptr;
+#endif
     Jarjestelma jarjestelma_;
 };
 

@@ -283,7 +283,6 @@ kitsas.xcodeproj/project.pbxproj: ../kitsas/kitsas.pro ../../../Qt/6.12.1/macos/
 		../../../Qt/6.12.1/macos/lib/QtOpenGL.framework/Resources/QtOpenGL.prl \
 		../../../Qt/6.12.1/macos/lib/QtGui.framework/Resources/QtGui.prl \
 		../../../Qt/6.12.1/macos/lib/QtSql.framework/Resources/QtSql.prl \
-		../../../Qt/6.12.1/macos/lib/QtWebChannel.framework/Resources/QtWebChannel.prl \
 		../../../Qt/6.12.1/macos/lib/QtQml.framework/Resources/QtQml.prl \
 		../../../Qt/6.12.1/macos/lib/QtNetwork.framework/Resources/QtNetwork.prl \
 		../../../Qt/6.12.1/macos/lib/QtXml.framework/Resources/QtXml.prl \
@@ -564,7 +563,6 @@ kitsas.xcodeproj/project.pbxproj: ../kitsas/kitsas.pro ../../../Qt/6.12.1/macos/
 ../../../Qt/6.12.1/macos/lib/QtOpenGL.framework/Resources/QtOpenGL.prl:
 ../../../Qt/6.12.1/macos/lib/QtGui.framework/Resources/QtGui.prl:
 ../../../Qt/6.12.1/macos/lib/QtSql.framework/Resources/QtSql.prl:
-../../../Qt/6.12.1/macos/lib/QtWebChannel.framework/Resources/QtWebChannel.prl:
 ../../../Qt/6.12.1/macos/lib/QtQml.framework/Resources/QtQml.prl:
 ../../../Qt/6.12.1/macos/lib/QtNetwork.framework/Resources/QtNetwork.prl:
 ../../../Qt/6.12.1/macos/lib/QtXml.framework/Resources/QtXml.prl:

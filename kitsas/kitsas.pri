@@ -8,7 +8,7 @@ QT += svg
 QT += xml
 QT += pdf
 QT += pdfwidgets
-QT += webenginewidgets
+!macx: QT += webenginewidgets
 
 equals(QT_MAJOR_VERSION,6) {
     QT += core5compat
@@ -33,3 +33,9 @@ TRANSLATIONS = tr/kitsas_en.ts \
                tr/kitsas_sv.ts
 
 RC_ICONS = kitsas.ico 
+
+macx {
+    OBJECTIVE_SOURCES += $$PWD/nativewebview.mm
+    HEADERS += $$PWD/nativewebview.h
+    LIBS += -framework WebKit
+}
