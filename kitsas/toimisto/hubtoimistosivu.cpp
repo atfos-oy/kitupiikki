@@ -61,6 +61,7 @@ void HubToimistoSivu::alusta()
 {
 #ifdef Q_OS_MACOS
     view_ = new NativeWebView(this);
+    view_->restrictHistoryToHttp = true;
     view_->navigationRequested = [this](const QUrl& url) {
         if (url.scheme() == "kitsas") {
             QString id = url.path();

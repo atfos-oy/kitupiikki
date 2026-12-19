@@ -84,6 +84,7 @@ void LisaosaSivu::initUi()
 
 #ifdef Q_OS_MACOS
     webView_ = new NativeWebView(this);
+    webView_->iconChanged = [this](const QIcon& icon) { kuvakeVaihtui(icon); };
     webView_->downloadFinished = [](const QString& name) {
         emit kp()->onni(tr("%1 ladattu").arg(name), Kirjanpito::Onni::Ladattu);
     };

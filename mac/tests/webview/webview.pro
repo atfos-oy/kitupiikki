@@ -1,5 +1,5 @@
 !macx: error("This test requires macOS")
-QT += widgets
+QT += widgets network
 CONFIG += c++17
 TARGET = WebViewTest
 INCLUDEPATH += ../../../kitsas

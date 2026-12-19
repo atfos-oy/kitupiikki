@@ -13,6 +13,8 @@
 {
 @public
     NativeWebView* owner;
+    NSUInteger iconGeneration;
+    id pasteMonitor;
     NSMutableDictionary* downloadPaths;
 }
 @end
@@ -31,12 +33,54 @@
     [super dealloc];
 }
 
+- (void)webView:(WKWebView*)webView didStartProvisionalNavigation:(WKNavigation*)navigation
+{
+    ++iconGeneration;
+    if (owner && owner->iconChanged) owner->iconChanged(QIcon());
+}
+
+- (void)webView:(WKWebView*)webView didFinishNavigation:(WKNavigation*)navigation
+{
+    if (!owner || !owner->iconChanged) return;
+    const NSUInteger generation = iconGeneration;
+    // Keep requests in WebKit and return only a small, rasterized image to Qt.
+    NSString* script = [NSString stringWithUTF8String:R"JS(
+        const links = document.querySelectorAll('link[rel~="icon" i]');
+        const urls = Array.from(links, link => link.href);
+        if (['https:', 'http:'].includes(location.protocol))
+            urls.push(location.origin + '/favicon.ico');
+        for (const url of urls) {
+            if (!/^(https?:|data:image\/)/i.test(url)) continue;
+            try {
+                const image = new Image();
+                image.crossOrigin = 'anonymous';
+                image.src = url;
+                await image.decode();
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 64;
+                canvas.getContext('2d').drawImage(image, 0, 0, 64, 64);
+                return canvas.toDataURL().split(',')[1];
+            } catch (_) { /* Try the next icon. */ }
+        }
+        return null;
+    )JS"];
+    [webView callAsyncJavaScript:script arguments:nil inFrame:nil
+                  inContentWorld:WKContentWorld.defaultClientWorld
+               completionHandler:^(id result, NSError*) {
+        if (!self->owner || generation != self->iconGeneration ||
+            !self->owner->iconChanged || ![result isKindOfClass:NSString.class]) return;
+        QPixmap icon;
+        if (icon.loadFromData(QByteArray::fromBase64([result UTF8String]), "PNG"))
+            self->owner->iconChanged(QIcon(icon));
+    }];
+}
+
 - (void)webView:(WKWebView*)webView decidePolicyForNavigationAction:(WKNavigationAction*)action
  decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler
 {
     Q_UNUSED(webView);
     QUrl url(QString::fromNSString(action.request.URL.absoluteString));
-    if (owner && owner->navigationRequested && !owner->navigationRequested(url)) {
+    if (owner && !owner->allowsNavigation(url, action.navigationType == WKNavigationTypeBackForward)) {
         decisionHandler(WKNavigationActionPolicyCancel);
     } else if (action.shouldPerformDownload) {
         decisionHandler(WKNavigationActionPolicyDownload);
@@ -112,6 +156,22 @@ NativeWebView::NativeWebView(QWidget* parent) : QWidget(parent)
     WKWebView* view = [[WKWebView alloc] initWithFrame:container.bounds];
     KitsasWebDelegate* delegate = [[KitsasWebDelegate alloc] init];
     delegate->owner = this;
+    // Qt can consume key equivalents before WebKit sees them. Route only
+    // Command-V in this view through the native responder chain.
+    delegate->pasteMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown
+        handler:^NSEvent*(NSEvent* event) {
+            const auto modifiers = NSEventModifierFlagCommand | NSEventModifierFlagOption |
+                                   NSEventModifierFlagControl | NSEventModifierFlagShift;
+            if (event.window != view.window ||
+                (event.modifierFlags & modifiers) != NSEventModifierFlagCommand ||
+                ![event.charactersIgnoringModifiers.lowercaseString isEqualToString:@"v"])
+                return event;
+            NSResponder* focus = event.window.firstResponder;
+            if ([focus isKindOfClass:NSView.class] && [(NSView*)focus isDescendantOf:view] &&
+                [NSApp sendAction:@selector(paste:) to:nil from:view])
+                return nil;
+            return event;
+        }];
     view.navigationDelegate = delegate;
     view.UIDelegate = delegate;
     view.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
@@ -124,6 +184,7 @@ NativeWebView::~NativeWebView()
 {
     WKWebView* view = static_cast<WKWebView*>(webView_);
     KitsasWebDelegate* delegate = static_cast<KitsasWebDelegate*>(delegate_);
+    [NSEvent removeMonitor:delegate->pasteMonitor];
     delegate->owner = nullptr;
     view.navigationDelegate = nil;
     view.UIDelegate = nil;
@@ -156,4 +217,11 @@ void NativeWebView::setZoomFactor(double zoom)
 {
     WKWebView* view = static_cast<WKWebView*>(webView_);
     view.pageZoom = zoom;
+}
+
+bool NativeWebView::allowsNavigation(const QUrl& url, bool backForward) const
+{
+    if (navigationRequested && !navigationRequested(url)) return false;
+    return !restrictHistoryToHttp || !backForward ||
+           url.scheme() == "https" || url.scheme() == "http";
 }
