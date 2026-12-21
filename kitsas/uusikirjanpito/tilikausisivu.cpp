@@ -98,12 +98,12 @@ void TilikausiSivu::loppuPaivaMuuttui()
 {
 
     if( ui->ekaAlkaa->date() < ui->ekaPaattyy->date() && ui->ekaPaattyy->date() <= ui->ekaAlkaa->date().addMonths(18)  )
-        ui->ekaPaattyy->setStyleSheet("color: black;");
+        ui->ekaPaattyy->setStyleSheet(QString());
     else
         ui->ekaPaattyy->setStyleSheet("color: red;");
 
     if( ui->edellinenAlkoi->date() <= ui->edellinenPaattyi->date() && ui->edellinenPaattyi->date() <= ui->edellinenAlkoi->date().addMonths(18) )
-        ui->edellinenAlkoi->setStyleSheet("color: black;");
+        ui->edellinenAlkoi->setStyleSheet(QString());
     else
         ui->edellinenAlkoi->setStyleSheet("color: red");
 

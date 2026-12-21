@@ -152,11 +152,12 @@ bool SQLiteModel::avaaTiedosto(const QString &polku, bool ilmoitavirheestaAvatta
 
     kp()->odotusKursori(true);
 
-    tietokanta_.setDatabaseName( polku );
-    tiedostoPolku_.clear();
     if( asetaAktiiviseksi)
         kp()->yhteysAvattu(nullptr);
 
+    tiedosto_ = QFileInfo();
+    const QFileInfo tiedosto(polku);
+    tietokanta_.setDatabaseName(tiedosto.filePath());
     if( !tietokanta_.open())
     {
         kp()->odotusKursori(false);
@@ -283,7 +284,7 @@ bool SQLiteModel::avaaTiedosto(const QString &polku, bool ilmoitavirheestaAvatta
     tietokanta_.exec("UPDATE Asetus SET arvo=CURRENT_TIMESTAMP WHERE avain='Avattu'");
 
 
-    tiedostoPolku_ = polku;
+    tiedosto_ = tiedosto;
 
     alusta();
     if( asetaAktiiviseksi)
@@ -345,7 +346,7 @@ void SQLiteModel::sulje()
 {
     tietokanta_.exec("DELETE FROM Liite WHERE tosite IS NULL");
     tietokanta_.close();
-    tiedostoPolku_.clear();
+    tiedosto_ = QFileInfo();
     disconnect( kp(), &Kirjanpito::perusAsetusMuuttui, this, &SQLiteModel::lisaaViimeisiin );
 }
 
@@ -368,7 +369,9 @@ qlonglong SQLiteModel::oikeudet() const
 
 bool SQLiteModel::uusiKirjanpito(const QString &polku, const QVariantMap &initials)
 {
-    return SqliteAlustaja::luoKirjanpito(polku, initials);
+    // Myös erillinen luontiyhteys tarvitsee käyttöoikeuden koko alustuksen ajan.
+    const QFileInfo tiedosto(polku);
+    return SqliteAlustaja::luoKirjanpito(tiedosto.filePath(), initials);
 }
 
 void SQLiteModel::reitita(SQLiteKysely* reititettavakysely, const QVariant &data)

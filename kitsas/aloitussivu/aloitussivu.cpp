@@ -306,14 +306,20 @@ void AloitusSivu::linkki(const QUrl &linkki)
 void AloitusSivu::uusiTietokanta()
 {
     UusiVelho velho( parentWidget() );
-    if( velho.exec() ) {
-        if( velho.field("pilveen").toBool())
+    while (velho.exec() == QDialog::Accepted) {
+        if (velho.field("pilveen").toBool()) {
             kp()->pilvi()->uusiPilvi(velho.data());
-        else {
-            if(kp()->sqlite()->uusiKirjanpito(velho.polku(), velho.data())) {
-                kp()->sqlite()->avaaTiedosto(velho.polku());
-            }
+            return;
         }
+
+        const QString polku = velho.polku();
+        if (kp()->sqlite()->uusiKirjanpito(polku, velho.data())) {
+            kp()->sqlite()->avaaTiedosto(polku);
+            return;
+        }
+
+        // Palataan sijainnin valintaan menettämättä jo syötettyjä tietoja.
+        velho.back();
     }
 }
 

@@ -17,7 +17,7 @@
 #ifndef TILAUSWIZARD_H
 #define TILAUSWIZARD_H
 
-#include <QWizard>
+#include "tools/kitsaswizard.h"
 #include <QVariantMap>
 
 class PlanModel;
@@ -28,7 +28,7 @@ namespace Ui {
     class TilausVahvistus;
 }
 
-class TilausWizard : public QWizard
+class TilausWizard : public KitsasWizard
 {
     Q_OBJECT
 public:

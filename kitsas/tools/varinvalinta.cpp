@@ -33,7 +33,17 @@ void VarinValinta::paivita()
 
 void VarinValinta::vaihda()
 {
-    vari_ = QColorDialog::getColor( vari_, this, tr("Valitse väri"), QColorDialog::DontUseNativeDialog );
+    QColorDialog::ColorDialogOptions options;
+#ifndef Q_OS_MACOS
+    options |= QColorDialog::DontUseNativeDialog;
+#endif
+    const QColor vari = QColorDialog::getColor(vari_, this, tr("Valitse väri"), options);
+    // Peruttaessa getColor() palauttaa virheellisen värin. Säilytä vanha väri
+    // äläkä lähetä variVaihtui-signaalia.
+    if (!vari.isValid())
+        return;
+
+    vari_ = vari;
     paivita();
     emit variVaihtui(vari_);
 }

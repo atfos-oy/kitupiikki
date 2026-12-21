@@ -22,7 +22,6 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
-		F1A2B3C4D5E6F70011223344 /* nativewebview.mm in Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F70011223345 /* nativewebview.mm */; };
 		02F48F276CEA446AD0183265 /* moc_raportteri.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = 2B6610E0D8CDFD3FC6EDD1E8 /* moc_raportteri.cpp */; settings = {ATTRIBUTES = (); }; };
 		0D13990AF53274FC2862AACB /* moc_tuotedialogi.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = 1C9D3551AB2AAF9C33AFB999 /* moc_tuotedialogi.cpp */; settings = {ATTRIBUTES = (); }; };
 		0E4249C72350C5C764CCFFD7 /* moc_kumppanituotewidget.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = E81E9727BBA3562C3B773ECC /* moc_kumppanituotewidget.cpp */; settings = {ATTRIBUTES = (); }; };
@@ -868,6 +867,7 @@
 		D83E0FE08D48CA50816047A5 /* moc_maksutapamodel.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = 868454AF7D3AB48CEC9F5602 /* moc_maksutapamodel.cpp */; settings = {ATTRIBUTES = (); }; };
 		EBC9DFEEB5F3E5DFDDCB0A9E /* moc_laskualvcombo.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = D187971EABF51A28626E4A70 /* moc_laskualvcombo.cpp */; settings = {ATTRIBUTES = (); }; };
 		EF00B75C967B45B77FF68BF0 /* qrc_aloitus.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = BDE2C3FC8F51FE861CB31CA6 /* qrc_aloitus.cpp */; settings = {ATTRIBUTES = (); }; };
+		F1A2B3C4D5E6F70011223344 /* nativewebview.mm in Compile Sources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F70011223345 /* nativewebview.mm */; };
 		F2A75ACAC9DF6A3F4E5711E7 /* AppKit.framework in Link Binary With Libraries */ = {isa = PBXBuildFile; fileRef = 723F90793B2C195E2CCB2233 /* AppKit.framework */; };
 		F7351A3233417DC8C10B76E9 /* moc_ennakkohyvitysdialogi.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = 2B41597BB10A292EF6B36F3B /* moc_ennakkohyvitysdialogi.cpp */; settings = {ATTRIBUTES = (); }; };
 		FADA32994CF80DD67318BB9F /* moc_tiliotemodel.cpp in Compile Sources */ = {isa = PBXBuildFile; fileRef = 921ADA85738E70E639F000E5 /* moc_tiliotemodel.cpp */; settings = {ATTRIBUTES = (); }; };
@@ -988,8 +988,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		F1A2B3C4D5E6F70011223345 /* nativewebview.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = nativewebview.mm; sourceTree = "<group>"; };
-		F1A2B3C4D5E6F70011223346 /* nativewebview.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nativewebview.h; sourceTree = "<group>"; };
 		04EA27E42220C9CB6152D37F /* moc_palkkaapuri.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = moc_palkkaapuri.cpp; path = /Users/petri/git/kitupiikki/mac/moc_palkkaapuri.cpp; sourceTree = "<absolute>"; };
 		050D2C861C1FFD8088BE6719 /* uusitiedot.ui */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = uusitiedot.ui; path = /Users/petri/git/kitupiikki/kitsas/uusikirjanpito/uusitiedot.ui; sourceTree = "<absolute>"; };
 		054B130B96338CB5E24F0A4B /* paivitetaandlg.ui */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = paivitetaandlg.ui; path = /Users/petri/git/kitupiikki/kitsas/maaritys/paivitetaandlg.ui; sourceTree = "<absolute>"; };
@@ -1582,6 +1580,7 @@
 		CB91D90A2660C7CB00A2FAA2 /* kohdennuscombo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = kohdennuscombo.cpp; sourceTree = "<group>"; };
 		CB91D90B2660C7CB00A2FAA2 /* devtool.ui */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = devtool.ui; sourceTree = "<group>"; };
 		CB91D90C2660C7CB00A2FAA2 /* kitsaslokimodel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = kitsaslokimodel.h; sourceTree = "<group>"; };
+		DC227F57D848436CA6393CD1 /* kitsaswizard.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = kitsaswizard.h; sourceTree = "<group>"; };
 		CB91D90D2660C7CB00A2FAA2 /* eracombo.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = eracombo.h; sourceTree = "<group>"; };
 		CB91D90F2660C7CB00A2FAA2 /* emailaddress.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = emailaddress.cpp; sourceTree = "<group>"; };
 		CB91D9102660C7CB00A2FAA2 /* mimemessage.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = mimemessage.cpp; sourceTree = "<group>"; };
@@ -3246,6 +3245,8 @@
 		E9B3FE1890D6529DECBE832E /* arkisto.qrc */ = {isa = PBXFileReference; lastKnownFileType = text; name = arkisto.qrc; path = /Users/petri/git/kitupiikki/kitsas/arkistoija/arkisto.qrc; sourceTree = "<absolute>"; };
 		EB73BF6D476A579BC2C6B692 /* maksutapamuokkausdlg.ui */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = maksutapamuokkausdlg.ui; path = /Users/petri/git/kitupiikki/kitsas/maaritys/maksutapamuokkausdlg.ui; sourceTree = "<absolute>"; };
 		EFE5CBB5A57A9DF3422E9243 /* kitsas.pri */ = {isa = PBXFileReference; lastKnownFileType = text; name = kitsas.pri; path = /Users/petri/git/kitupiikki/kitsas/kitsas.pri; sourceTree = "<absolute>"; };
+		F1A2B3C4D5E6F70011223345 /* nativewebview.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = nativewebview.mm; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F70011223346 /* nativewebview.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nativewebview.h; sourceTree = "<group>"; };
 		F3E7E06B5849374B9929420B /* moc_laskutaulutilioteproxylla.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = moc_laskutaulutilioteproxylla.cpp; path = /Users/petri/git/kitupiikki/mac/moc_laskutaulutilioteproxylla.cpp; sourceTree = "<absolute>"; };
 		F4808EA0706ED4B542B2AB17 /* tpaloitus.ui */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = tpaloitus.ui; path = /Users/petri/git/kitupiikki/kitsas/tilinpaatoseditori/tpaloitus.ui; sourceTree = "<absolute>"; };
 		F4EC0BFDB5F441FEDA3D369B /* moc_ennakkohyvitysmodel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = moc_ennakkohyvitysmodel.cpp; path = /Users/petri/git/kitupiikki/mac/moc_ennakkohyvitysmodel.cpp; sourceTree = "<absolute>"; };
@@ -4512,6 +4513,7 @@
 				CB91D8F62660C7CB00A2FAA2 /* inboxlista.h */,
 				CB91D8DB2660C7CB00A2FAA2 /* kitsaslokimodel.cpp */,
 				CB91D90C2660C7CB00A2FAA2 /* kitsaslokimodel.h */,
+				DC227F57D848436CA6393CD1 /* kitsaswizard.h */,
 				CB91D90A2660C7CB00A2FAA2 /* kohdennuscombo.cpp */,
 				CB91D8FD2660C7CB00A2FAA2 /* kohdennuscombo.h */,
 				CB91D8E02660C7CB00A2FAA2 /* kpdateedit.cpp */,
@@ -7381,7 +7383,7 @@
 				CB2AB826297D8ED7005A3181 /* verovarmennetila.cpp in Compile Sources */,
 				CBC2A04E28FA9E520026D987 /* mimebase64formatter.cpp in Compile Sources */,
 				CB91DEA32660C7CF00A2FAA2 /* tilikarttamuokkaus.cpp in Compile Sources */,
-				F1A2B3C4D5E6F70011223344 /* nativewebview.mm in Sources */,
+				F1A2B3C4D5E6F70011223344 /* nativewebview.mm in Compile Sources */,
 				CB2D04BD2B00DC6C0083F517 /* lisaosasivu.cpp in Compile Sources */,
 				CB91E1422660C7D100A2FAA2 /* tosite.cpp in Compile Sources */,
 				CB91E2622660C9AA00A2FAA2 /* moc_huoneistolaskutusmodel.cpp in Compile Sources */,
@@ -7711,8 +7713,20 @@
 				CURRENT_PROJECT_VERSION = 60;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=macosx*]" = FJ2CG9GU7J;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_BITCODE = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = YES;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
@@ -7754,8 +7768,12 @@
 				CURRENT_PROJECT_VERSION = 60;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=macosx*]" = FJ2CG9GU7J;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_BITCODE = NO;
 				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_RESOURCE_ACCESS_PRINTING = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",

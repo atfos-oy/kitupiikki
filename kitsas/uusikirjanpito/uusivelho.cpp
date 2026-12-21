@@ -25,6 +25,7 @@
 #include "ui_uusialustus.h"
 
 #include <QFile>
+#include <QDir>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
@@ -50,7 +51,7 @@
 #include <QUuid>
 
 UusiVelho::UusiVelho(QWidget *parent) :
-    QWizard(parent)
+    KitsasWizard(parent)
 {
     setPixmap( QWizard::LogoPixmap, QPixmap(":/pic/possu64.png")  );
 
@@ -71,8 +72,6 @@ UusiVelho::UusiVelho(QWidget *parent) :
     connect(this, &UusiVelho::helpRequested, this, &UusiVelho::help);
 
     setMinimumSize(QSize(512,512));
-
-    setStyleSheet("background-color: palette(base)");
 }
 
 bool UusiVelho::lataaKartta(const QString &polku)
@@ -164,7 +163,7 @@ QString UusiVelho::polku() const
 {
     if( field("pilveen").toBool())
         return QString();
-    return field("sijainti").toString()+"/"+field("tiedosto").toString();
+    return QDir(field("sijainti").toString()).filePath(field("tiedosto").toString());
 }
 
 int UusiVelho::nextId() const

@@ -15,7 +15,7 @@
 #include <QRegularExpressionValidator>
 
 FinvoiceVelho::FinvoiceVelho(QWidget *parent) :
-    QWizard(parent),
+    KitsasWizard(parent),
     alkusivu(new Alkusivu)
 {
     addPage(alkusivu);
@@ -27,8 +27,6 @@ FinvoiceVelho::FinvoiceVelho(QWidget *parent) :
 
     setOption(HaveHelpButton, true);
     connect(this, &FinvoiceVelho::helpRequested, [] { kp()->ohje("asetukset/verkkolasku"); });
-
-    setStyleSheet("background-color: palette(base)");
 }
 
 void FinvoiceVelho::kitsasKaytossa(bool onko)

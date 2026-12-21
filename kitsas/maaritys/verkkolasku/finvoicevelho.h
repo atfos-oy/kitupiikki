@@ -1,7 +1,7 @@
 #ifndef FINVOICEVELHO_H
 #define FINVOICEVELHO_H
 
-#include <QWizard>
+#include "tools/kitsaswizard.h"
 #include <QObject>
 
 namespace Ui {
@@ -11,7 +11,7 @@ namespace Ui {
     class FinvoiceVelhoValmis;
 }
 
-class FinvoiceVelho : public QWizard
+class FinvoiceVelho : public KitsasWizard
 {
     Q_OBJECT
 public:

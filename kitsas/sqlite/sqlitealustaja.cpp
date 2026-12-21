@@ -19,10 +19,12 @@
 #include "model/tosite.h"
 
 #include <QSqlQuery>
+#include <QDir>
 #include <QFile>
 #include <QTextStream>
 #include <QMessageBox>
 #include <QApplication>
+#include <QScopeGuard>
 #include <QSqlError>
 #include <QJsonDocument>
 #include <QDate>
@@ -31,6 +33,8 @@
 
 bool SqliteAlustaja::luoKirjanpito(const QString &polku, const QVariantMap &initials)
 {
+    // Poistetaan luontiyhteys vasta alustajan ja sen kyselyjen tuhouduttua.
+    const auto poistaYhteys = qScopeGuard([] { QSqlDatabase::removeDatabase("uusi"); });
     SqliteAlustaja alustaja;
 
     QVariantMap initMap = initials.value("init").toMap();
@@ -40,7 +44,7 @@ bool SqliteAlustaja::luoKirjanpito(const QString &polku, const QVariantMap &init
             alustaja.lopputoimet() &&
             !alustaja.progress->wasCanceled();
 
-    alustaja.progress->close();
+    delete alustaja.progress;
 
     return onnistui;
 }
@@ -67,7 +71,13 @@ bool SqliteAlustaja::alustaTietokanta(const QString &polku)
 
     db.setDatabaseName(polku);
     if( !db.open() ){
-        QMessageBox::critical(nullptr, tr("Kirjanpidon %1 luominen epäonnistui").arg(polku), tr("Tietokannan luominen epäonnistui seuraavan virheen takia: %1").arg( db.lastError().text() ));
+        // macOS ei näytä viesti-ikkunan otsikkoa, joten näytetään polku viestissä.
+        QMessageBox virhe(QMessageBox::Critical, tr("Kirjanpidon luominen epäonnistui"),
+                          tr("Tietokannan luominen epäonnistui seuraavan virheen takia: %1").arg(db.lastError().text()),
+                          QMessageBox::Ok);
+        virhe.setTextFormat(Qt::PlainText);
+        virhe.setInformativeText(QDir::toNativeSeparators(polku));
+        virhe.exec();
         return false;
     }
     progress->setValue(2);

@@ -20,6 +20,7 @@
 #include "db/yhteysmodel.h"
 #include "sqlitekysely.h"
 
+#include <QFileInfo>
 #include <QSqlDatabase>
 
 class SQLiteRoute;
@@ -48,7 +49,7 @@ public:
 
     void sulje() override;
 
-    QString tiedostopolku() const { return tiedostoPolku_; }
+    QString tiedostopolku() const { return tiedosto_.filePath(); }
     QSqlDatabase tietokanta() const { return tietokanta_; }
 
     qlonglong oikeudet() const override;
@@ -76,7 +77,9 @@ private:
 
 protected:
     QSqlDatabase tietokanta_;
-    QString tiedostoPolku_;
+    // macOS:n hiekkalaatikossa QFileInfo pitää Qt:n saaman käyttöoikeuden
+    // voimassa myös SQLitea ja sen WAL-tiedostoja varten yhteyden sulkemiseen asti.
+    QFileInfo tiedosto_;
     QList<SQLiteRoute*> routes_;
 };
 

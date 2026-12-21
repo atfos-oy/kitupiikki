@@ -18,7 +18,7 @@
 #define UUSIVELHO_H
 
 #include <QObject>
-#include <QWizard>
+#include "tools/kitsaswizard.h"
 #include <QVariantMap>
 
 namespace Ui {
@@ -34,7 +34,7 @@ namespace Ui {
 
 class GroupData;
 
-class UusiVelho : public QWizard
+class UusiVelho : public KitsasWizard
 {
     Q_OBJECT
 public:

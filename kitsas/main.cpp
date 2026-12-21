@@ -54,17 +54,16 @@ int main(int argc, char *argv[])
     a.setOrganizationDomain("kitsas.fi");
     a.setOrganizationName("Kitsas oy");
 
-#if defined (Q_OS_LINUX)
-    qputenv("QTWEBENGINE_CHROMIUM_FLAGS","--disable-gpu");
-#endif
+    KitsasLokiModel::alusta();
 
-    KitsasLokiModel::alusta();  
-
-#if defined (Q_OS_WIN) || defined (Q_OS_MACX)
+#if defined(Q_OS_WIN)
     a.setStyle(QStyleFactory::create("Fusion"));
-#else
-    // #120 GNOME-ongelmien takia ei käytetä Linuxissa natiiveja dialogeja
+#elif defined(Q_OS_LINUX)
+    qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu");
+    // #120 GNOME-ongelmien takia ei käytetä Linuxissa natiiveja dialogeja.
     a.setAttribute(Qt::AA_DontUseNativeDialogs);
+#elif defined(Q_OS_MACOS)
+    // Käytetään macOS:n oletustyyliä ja natiiveja dialogeja.
 #endif
 
     QCommandLineParser parser;
@@ -87,7 +86,9 @@ int main(int argc, char *argv[])
     parser.process(a);
 
     a.setApplicationName( parser.isSet("pro") || PRO_VERSIO ? "Kitsas Pro" : "Kitsas");
-#ifndef Q_OS_MACX
+
+    // macOS käyttää sovelluspaketin kuvaketta, joka määritellään Xcodessa (AppIcon).
+#ifndef Q_OS_MACOS
     a.setWindowIcon( parser.isSet("pro") || PRO_VERSIO ? QIcon(":/pic/propossu-64.png") : QIcon(":/pic/Possu64.png") );
 #endif
 

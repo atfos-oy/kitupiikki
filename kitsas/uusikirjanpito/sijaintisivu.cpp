@@ -98,15 +98,24 @@ QString SijaintiSivu::estaTuplaTiedosto(QString tiedosto)
 
 bool SijaintiSivu::validatePage()
 {
+    const QString tiedosto = ui->tiedostoEdit->text();
+    if (tiedosto.trimmed().isEmpty() || tiedosto == "." || tiedosto == ".." ||
+            QFileInfo(tiedosto).fileName() != tiedosto) {
+        QMessageBox::warning(this, tr("Tiedoston nimi ei kelpaa"),
+                             tr("Anna tiedoston nimi ilman hakemistopolkua. Valitse hakemisto Vaihda-painikkeella."));
+        ui->tiedostoEdit->setFocus();
+        return false;
+    }
+
     QFileInfo sijainti(ui->sijaintiEdit->text());
-    if( !sijainti.isWritable()) {
+    if( !sijainti.isDir() || !sijainti.isWritable()) {
         QMessageBox::critical(this, tr("Hakemisto ei voi kelpaa"), tr("Valitsemaasi hakemistoon ei voida luoda uutta tiedostoa. "
                                                                   "Sinulla ei ehkä ole kirjoitusoikeuksia tähän hakemistoon. \n\n"
                                                                   "Ole hyvä ja valitse toinen hakemisto."));
         return false;
     }
     QDir hakemisto(ui->sijaintiEdit->text());
-    if(hakemisto.exists(ui->tiedostoEdit->text())) {
+    if(hakemisto.exists(tiedosto)) {
         QMessageBox::critical(this, tr("Tiedosto on jo olemassa"), tr("Valitsemasi niminen tiedosto on jo olemassa."));
         return false;
     }

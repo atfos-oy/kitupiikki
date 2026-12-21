@@ -756,6 +756,7 @@ HEADERS += \
     $$PWD/tools/eraproxymodel.h \
     $$PWD/tools/huoneistoeranvalintadialog.h \
     $$PWD/tools/kitsaslokimodel.h \
+    $$PWD/tools/kitsaswizard.h \
     $$PWD/tools/kohdennuscombo.h \
     $$PWD/tools/kpeuroedit.h \
     $$PWD/tools/kpibanedit.h \
