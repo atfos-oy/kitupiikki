@@ -9,6 +9,8 @@
 #include "sqlite/sqlitemodel.h"
 #include "kieli/kielet.h"
 #include "versio.h"
+#include <QHash>
+#include <QImage>
 #include <QRegularExpression>
 #include <QSettings>
 #include "alv/alvkaudet.h"
@@ -20,6 +22,31 @@ AloitusBrowser::AloitusBrowser(QWidget* parent) :
     setOpenLinks(false);
     connect( kp()->pilvi()->paivitysInfo(), &PaivitysInfo::infoSaapunut, this, &AloitusBrowser::naytaPaivitetty );
     connect( kp()->alvIlmoitukset()->kaudet(), &AlvKaudet::haettu, this, &AloitusBrowser::paivita);
+}
+
+QVariant AloitusBrowser::loadResource(int type, const QUrl &name)
+{
+    // Logojen musta teksti on osa PNG-kuvaa. Possun varjo jää tekstin vasemmalle puolelle.
+    static const QHash<QUrl, int> tekstinAlku {
+        { QUrl("qrc:/pic/kitsas150.png"), 159 },
+        { QUrl("qrc:/pic/kitsas350.png"), 326 },
+        { QUrl("qrc:/pic/kitsaspro.png"), 93 }
+    };
+    const int alku = tekstinAlku.value(name);
+    if (type != QTextDocument::ImageResource || !alku || palette().base().color().lightness() > 128)
+        return QTextBrowser::loadResource(type, name);
+
+    QImage logo = QImage(":" + name.path()).convertToFormat(QImage::Format_ARGB32);
+    const QRgb teksti = palette().text().color().rgb() & RGB_MASK;
+    for (int y = 0; y < logo.height(); ++y) {
+        auto *rivi = reinterpret_cast<QRgb *>(logo.scanLine(y));
+        for (int x = alku; x < logo.width(); ++x) {
+            // Säilytetään reunojen läpinäkyvyys ja logon värilliset osat.
+            if (qAlpha(rivi[x]) && !(rivi[x] & RGB_MASK))
+                rivi[x] |= teksti;
+        }
+    }
+    return logo;
 }
 
 void AloitusBrowser::paivita()

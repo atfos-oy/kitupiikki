@@ -13,6 +13,7 @@ class AloitusBrowser : public QTextBrowser
     Q_OBJECT
 public:
     AloitusBrowser(QWidget* parent = nullptr);
+    QVariant loadResource(int type, const QUrl &name) override;
 
     void paivita();
 
